@@ -1,3 +1,7 @@
+## Unreleased
+
+  * Support whole-line comments in the timesheet (lines starting with `#`)
+
 ## 1.32 (2025-12-31)
 
   * Improve error messages for invalid dates

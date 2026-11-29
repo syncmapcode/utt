@@ -154,6 +154,27 @@ $ utt add "commuting ***"
 ```
 
 
+#### Comment lines
+
+Any line in the timesheet whose first non-whitespace character is `#` is
+treated as a comment and ignored when `utt` reads the file. This is handy
+for leaving notes between entries, or for tools that annotate the timesheet
+(e.g. recording when the machine booted or resumed from a long idle):
+
+```
+# --- Monday ---
+2014-03-23 09:00 hello
+# back from a long lunch
+2014-03-23 14:00 task #4
+```
+
+This is distinct from an *inline* comment, which is appended to an entry
+with two spaces and a `#` and stays attached to that activity:
+
+```
+2014-03-23 14:00 task #4  # shipped the release
+```
+
 ### `edit`
 
 `edit` opens your timesheet in a text editor so you can edit it.

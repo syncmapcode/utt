@@ -23,8 +23,11 @@ def _parse_log(lines: List[Tuple[int, str]], entry_parser: EntryParser) -> Gener
 
 
 def _parse_line(previous_entry: Optional[Entry], line_number: int, line: str, entry_parser: EntryParser):
-    # Ignore empty lines
-    if not line:
+    # Ignore empty lines and whole-line comments (a line whose first
+    # non-whitespace character is '#'). Note this is distinct from an
+    # inline comment appended to an entry with "  # ...", which the
+    # EntryParser handles and attaches to that entry.
+    if not line or line.startswith("#"):
         return None
 
     try:
